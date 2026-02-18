@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design System: Tokens ── */
+:root {
+  /* Light Theme (Soft Minimalist) */
+  --bg: #fafbfe;
+  --bg-secondary: #f0f4f8;
+  --surface: #ffffff;
+  --surface-highlight: #ffffff;
+  --text: #334155;
+  --text-muted: #94a3b8;
+  --text-strong: #0f172a;
+  --border: rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  /* Accents */
+  --accent: #7c4dff;
+  --accent-glow: rgba(124, 77, 255, 0.15);
+  --accent-gradient: linear-gradient(135deg, #a78bfa, #7c4dff);
+
+  /* Status */
+  --user-bubble: linear-gradient(135deg, #a78bfa, #7c4dff);
+  --user-text: #ffffff;
+  --bot-bubble: #ffffff;
+  --bot-text: #334155;
+}
+
+[data-theme="dark"] {
+  /* Tokyo Night Theme */
+  --bg: #1a1b26;
+  --bg-secondary: #16161e;
+  --surface: #1f2335;
+  --surface-highlight: #292e42;
+  --text: #a9b1d6;
+  --text-muted: #565f89;
+  --text-strong: #c0caf5;
+  --border: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Accents */
+  --accent: #7aa2f7;
+  --accent-glow: rgba(122, 162, 247, 0.15);
+  --accent-gradient: linear-gradient(135deg, #7aa2f7, #bb9af7);
+
+  /* Status */
+  --user-bubble: linear-gradient(135deg, #7aa2f7, #bb9af7);
+  --user-text: #1a1b26;
+  /* Dark text on bright accent for contrast */
+  --bot-bubble: #1f2335;
+  --bot-text: #a9b1d6;
+}
+
+/* ── Global Resets ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 999px;
+  opacity: 0.2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ── Typography ── */
+.font-heading {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+/* ── Keyframe Animations ── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ── Utility Classes ── */
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--text-strong) 0%, var(--accent) 50%, var(--text-strong) 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ── Modern Components ── */
+.soft-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.soft-btn {
+  background: var(--surface);
+  color: var(--text-strong);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.soft-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .primary-btn {
+  color: #1a1b26;
+  /* Dark text on bright button in dark mode */
+}
+
+.primary-btn:hover {
+  box-shadow: 0 4px 12px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .glass {
+  background: rgba(26, 27, 38, 0.7);
+  border-bottom: 1px solid var(--border);
+}
+
+.soft-input {
+  background: var(--surface-highlight);
+  color: var(--text-strong);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.soft-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
